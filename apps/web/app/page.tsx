@@ -1,102 +1,126 @@
-import Image, { type ImageProps } from "next/image";
-import { Button } from "@repo/ui/button";
-import styles from "./page.module.css";
+"use client";
 
-type Props = Omit<ImageProps, "src"> & {
-  srcLight: string;
-  srcDark: string;
-};
 
-const ThemeImage = (props: Props) => {
-  const { srcLight, srcDark, ...rest } = props;
-
+export default function HomePage() {
   return (
-    <>
-      <Image {...rest} src={srcLight} className="imgLight" />
-      <Image {...rest} src={srcDark} className="imgDark" />
-    </>
-  );
-};
-
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <ThemeImage
-          className={styles.logo}
-          srcLight="turborepo-dark.svg"
-          srcDark="turborepo-light.svg"
-          alt="Turborepo logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>apps/web/app/page.tsx</code>
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new/clone?demo-description=Learn+to+implement+a+monorepo+with+a+two+Next.js+sites+that+has+installed+three+local+packages.&demo-image=%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F4K8ZISWAzJ8X1504ca0zmC%2F0b21a1c6246add355e55816278ef54bc%2FBasic.png&demo-title=Monorepo+with+Turborepo&demo-url=https%3A%2F%2Fexamples-basic-web.vercel.sh%2F&from=templates&project-name=Monorepo+with+Turborepo&repository-name=monorepo-turborepo&repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fturborepo%2Ftree%2Fmain%2Fexamples%2Fbasic&root-directory=apps%2Fdocs&skippable-integrations=1&teamSlug=vercel&utm_source=create-turbo"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://turborepo.dev/docs?utm_source"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+    <main
+      style={{
+        minHeight: "100vh",
+        background:
+          "radial-gradient(circle at top, #12204A 0%, #0B1020 60%, #060B16 100%)",
+        color: "white",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        padding: "24px",
+        fontFamily: "Arial, sans-serif",
+      }}
+    >
+      <div
+        style={{
+          width: "100%",
+          maxWidth: "650px",
+          background: "rgba(255,255,255,0.06)",
+          backdropFilter: "blur(18px)",
+          border: "1px solid rgba(255,255,255,0.12)",
+          borderRadius: "28px",
+          padding: "36px",
+          boxShadow: "0 20px 60px rgba(0,0,0,0.45)",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <div
+            style={{
+              width: "10px",
+              height: "10px",
+              borderRadius: "50%",
+              background: "#22D3EE",
+              boxShadow: "0 0 12px #22D3EE",
+            }}
+          />
+          <span style={{ color: "#67E8F9", fontSize: "14px" }}>
+            Scout is standing by.
+          </span>
         </div>
-        <Button appName="web" className={styles.secondary}>
-          Open alert
-        </Button>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://vercel.com/templates?search=turborepo&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+
+        <h1
+          style={{
+            fontSize: "46px",
+            margin: "16px 0 12px",
+            fontWeight: 700,
+          }}
         >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://turborepo.dev?utm_source=create-turbo"
-          target="_blank"
-          rel="noopener noreferrer"
+          Mission Control
+        </h1>
+
+        <p style={{ color: "#B8C2D9", lineHeight: 1.6, marginBottom: "32px" }}>
+          Before your first customer wakes up, your first AI employee has
+          already finished work.
+        </p>
+
+        <div style={{ display: "grid", gap: "18px" }}>
+          <div>
+            <label style={{ display: "block", marginBottom: "8px" }}>
+              Website URL
+            </label>
+            <input
+              placeholder="https://example.com"
+              style={{
+                width: "100%",
+                padding: "14px",
+                borderRadius: "14px",
+                border: "1px solid rgba(255,255,255,0.15)",
+                background: "rgba(0,0,0,0.25)",
+                color: "white",
+                fontSize: "15px",
+                boxSizing: "border-box",
+              }}
+            />
+          </div>
+
+          <div>
+            <label style={{ display: "block", marginBottom: "8px" }}>
+              Mission
+            </label>
+            <select
+              style={{
+                width: "100%",
+                padding: "14px",
+                borderRadius: "14px",
+                border: "1px solid rgba(255,255,255,0.15)",
+                background: "rgba(0,0,0,0.25)",
+                color: "white",
+                fontSize: "15px",
+                boxSizing: "border-box",
+              }}
+            >
+              <option>Verify Checkout</option>
+            </select>
+          </div>
+
+          <button
+              onClick={async () => {
+              await fetch("/api/run-mission", {
+                 method: "POST",
+              });
+            }}
+            style={{
+              marginTop: "8px",
+              padding: "16px",
+              border: "none",
+              borderRadius: "16px",
+              background: "#22D3EE",
+              color: "#07101D",
+              fontWeight: 700,
+              fontSize: "16px",
+              cursor: "pointer",
+              boxShadow: "0 10px 30px rgba(34,211,238,0.35)",
+              }}
         >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to turborepo.dev →
-        </a>
-      </footer>
-    </div>
+           Run Mission
+        </button>
+        </div>
+      </div>
+    </main>
   );
 }
