@@ -1,21 +1,49 @@
-import { NextResponse } from "next/server";
-import { chromium } from "playwright";
+import { NextRequest, NextResponse } from "next/server";
+import { missions } from "../../../lib/missions";
+import { runMission } from "../../../lib/browser-worker";
+import { addHistory } from "../../../lib/history";
 
-export async function POST() {
-  const browser = await chromium.launch({
-    headless: false,
-  });
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json();
 
-  const page = await browser.newPage();
+    const mission =
+      body.mission === "verify-login"
+        ? missions.verifyLogin
+        : missions.verifyCheckout;
 
-  await page.goto("https://www.saucedemo.com");
+    const result = await runMission(mission);
 
-  await page.waitForTimeout(3000);
+    await addHistory({
+      id: crypto.randomUUID(),
+      mission: result.mission,
+      status: result.success ? "SUCCESS" : "FAILED",
+      durationMs: result.durationMs,
+      timestamp: new Date().toISOString(),
+      screenshot: result.screenshotPath,
+    });
 
-  await browser.close();
+    console.log("History saved");
 
-  return NextResponse.json({
-    success: true,
-    message: "Scout completed its first mission.",
-  });
+    return NextResponse.json({
+      success: result.success,
+      mission: result.mission,
+      pageTitle: result.pageTitle,
+      currentUrl: result.currentUrl,
+      durationMs: result.durationMs,
+      screenshot: result.screenshotPath,
+      logs: result.logs,
+    });
+  } catch (error) {
+    console.error("Run mission error:", error);
+
+    return NextResponse.json(
+      {
+        success: false,
+        error: String(error),
+        logs: ["Mission failed."],
+      },
+      { status: 500 }
+    );
+  }
 }
